@@ -27,6 +27,25 @@ y = obesity_data.data.targets
 # Check metadata to confirm it loaded
 print(obesity_data.metadata)
 
+# Missing Value Verification
+print("\nStep 1.1: Checking for Missing Values...")
+
+# Check for missing values in Features (X)
+missing_X = X.isnull().sum()
+print("\nMissing values in Features (X):")
+print(missing_X[missing_X > 0]) # Only print columns that actually have missing values
+
+# Check for missing values in Targets (y)
+missing_y = y.isnull().sum()
+print("\nMissing values in Targets (y):")
+print(missing_y[missing_y > 0])
+
+# Verification Logic
+if X.isnull().sum().sum() == 0 and y.isnull().sum().sum() == 0:
+    print("\n[VERIFIED] No missing values found in the dataset. Proceeding...")
+else:
+    print("\n[WARNING] Missing values detected! You may need imputation.")
+
 # 2. Preprocessing (Data Preparation)
 print("\nStep 2: Preprocessing...")
 
